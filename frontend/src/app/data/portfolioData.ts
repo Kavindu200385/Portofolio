@@ -37,6 +37,7 @@ export type ProjectItem = {
   liveDemoLink: string;
   techStack: string[];
   featured: boolean;
+  order?: number;
 };
 
 export type SkillItem = {
@@ -60,6 +61,7 @@ export type ExperienceItem = {
   description: string;
   logo: string;
   side: "left" | "right";
+  order?: number;
 };
 
 export type EducationItem = {
@@ -72,6 +74,7 @@ export type EducationItem = {
   description: string;
   logo: string;
   side: "left" | "right";
+  order?: number;
 };
 
 export type AboutBadge = { id: string; emoji: string; label: string };
@@ -95,6 +98,7 @@ export type HeroData = {
   cta2Label: string;
   cta2Link: string;
   heroVideo: string;
+  heroPhoto?: string;
 };
 
 export type ContactData = {
@@ -294,6 +298,8 @@ function buildPortfolioData(
 type PortfolioContextValue = {
   data: PortfolioData;
   loading: boolean;
+  /** True once /api/hero has settled (it loads separately from the other sections). */
+  heroLoaded: boolean;
   error: string | null;
   refetch: () => Promise<void>;
 };
@@ -309,6 +315,7 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
     changesLog: [],
   }));
   const [loading, setLoading] = useState(true);
+  const [heroLoaded, setHeroLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const refetch = useCallback(async () => {
@@ -321,6 +328,7 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
     void fetchJsonLoose("/api/hero").then((rawHero) => {
       if (gen !== fetchGeneration.current) return;
       setData((prev) => ({ ...prev, hero: buildHero(rawHero) }));
+      setHeroLoaded(true);
     });
 
     try {
@@ -359,8 +367,8 @@ export function PortfolioDataProvider({ children }: { children: ReactNode }) {
   }, [refetch]);
 
   const value = useMemo(
-    () => ({ data, loading, error, refetch }),
-    [data, loading, error, refetch],
+    () => ({ data, loading, heroLoaded, error, refetch }),
+    [data, loading, heroLoaded, error, refetch],
   );
 
   return createElement(PortfolioDataContext.Provider, { value }, children);
@@ -374,10 +382,11 @@ export function usePortfolioData() {
   return useMemo(
     () => ({
       loading: ctx.loading,
+      heroLoaded: ctx.heroLoaded,
       error: ctx.error,
       data: ctx.data,
       refetch: ctx.refetch,
     }),
-    [ctx.data, ctx.loading, ctx.error, ctx.refetch],
+    [ctx.data, ctx.loading, ctx.heroLoaded, ctx.error, ctx.refetch],
   );
 }

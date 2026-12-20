@@ -17,6 +17,10 @@ const PROJECT_TYPES: ProjectType[] = ["Individual", "Group", "Research"];
 const SKILL_CATEGORIES: SkillItem["category"][] = ["Frontend", "Backend", "DevOps", "Tools"];
 const PROFICIENCIES: SkillItem["proficiency"][] = ["Beginner", "Intermediate", "Advanced"];
 
+function asOrder(v: unknown): number | undefined {
+  return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+}
+
 function asProjectType(v: unknown): ProjectType {
   return PROJECT_TYPES.includes(v as ProjectType) ? (v as ProjectType) : "Individual";
 }
@@ -47,6 +51,7 @@ export function mapProjectFromApi(doc: Record<string, unknown>, index = 0): Proj
     liveDemoLink: String(doc.liveDemoLink ?? ""),
     techStack: Array.isArray(doc.techStack) ? (doc.techStack as string[]) : [],
     featured: !!doc.featured,
+    order: asOrder(doc.order),
   };
 }
 
@@ -82,6 +87,7 @@ export function mapExperienceFromApi(doc: Record<string, unknown>, index: number
     description: String(doc.description ?? ""),
     logo: String(doc.companyLogo ?? ""),
     side: index % 2 === 0 ? "left" : "right",
+    order: asOrder(doc.order),
   };
 }
 
@@ -104,6 +110,7 @@ export function mapEducationFromApi(doc: Record<string, unknown>, index: number)
     description: String(doc.description ?? ""),
     logo: String(doc.institutionLogo ?? ""),
     side: index % 2 === 0 ? "left" : "right",
+    order: asOrder(doc.order),
   };
 }
 
@@ -142,6 +149,7 @@ export function mapHeroFromApi(doc: Record<string, unknown> | null | undefined):
     cta2Label: String(doc.cta2Label ?? ""),
     cta2Link: String(doc.cta2Link ?? ""),
     heroVideo: String(doc.heroVideo ?? ""),
+    heroPhoto: String(doc.heroPhoto ?? ""),
   };
 }
 
