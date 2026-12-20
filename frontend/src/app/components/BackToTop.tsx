@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { getLenis } from "../lib/smoothScroll";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -19,7 +20,11 @@ export function BackToTop() {
           exit={{ opacity: 0, y: 12, scale: 0.9 }}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => {
+            const lenis = getLenis();
+            if (lenis) lenis.scrollTo(0, { offset: 0 });
+            else window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           aria-label="Back to top"
           style={{
             position: "fixed",

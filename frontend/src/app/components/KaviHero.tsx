@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePortfolioData } from "../data/portfolioData";
+import { getLenis } from "../lib/smoothScroll";
 
 function HeroChar({ char, delay }: { char: string; delay: number }) {
   return (
@@ -53,9 +55,47 @@ export function KaviHero() {
   const HERO_VIDEO = data.hero.heroVideo;
   const prefersReducedMotion = useReducedMotion();
   const [videoReady, setVideoReady] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoWrapperRef = useRef<HTMLDivElement>(null);
+  const videoFadeRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     setVideoReady(false);
   }, [HERO_VIDEO]);
+
+  useEffect(() => {
+    if (!HERO_VIDEO || prefersReducedMotion) return;
+    if (!sectionRef.current || !videoWrapperRef.current) return;
+
+    const st = ScrollTrigger.create({
+      trigger: sectionRef.current,
+      start: "top top",
+      end: "bottom top",
+      pin: videoWrapperRef.current,
+      pinType: "transform",
+      pinSpacing: false,
+      scrub: true,
+      onUpdate: (self) => {
+        if (videoFadeRef.current) {
+          videoFadeRef.current.style.opacity = String(1 - self.progress);
+        }
+      },
+      onEnter: () => videoRef.current?.play().catch(() => {}),
+      onLeave: () => videoRef.current?.pause(),
+      onEnterBack: () => videoRef.current?.play().catch(() => {}),
+      onLeaveBack: () => videoRef.current?.pause(),
+    });
+
+    return () => st.kill();
+  }, [HERO_VIDEO, prefersReducedMotion]);
+
+  const scrollToAnchor = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(target, { offset: 0 });
+    else target.scrollIntoView({ behavior: "smooth" });
+  };
   const cta1Link = data.hero.cta1Link || "";
   const cta2Link = data.hero.cta2Link || "";
   const cta1IsAnchor = cta1Link.startsWith("#");
@@ -65,19 +105,20 @@ export function KaviHero() {
       if (cta1Link) window.location.href = cta1Link;
       return;
     }
-    document.getElementById(cta1Link.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
+    scrollToAnchor(cta1Link.replace("#", ""));
   };
   const cta2Click = () => {
     if (!cta2IsAnchor) {
       if (cta2Link) window.location.href = cta2Link;
       return;
     }
-    document.getElementById(cta2Link.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
+    scrollToAnchor(cta2Link.replace("#", ""));
   };
 
   return (
     <section
       id="intro"
+      ref={sectionRef}
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -92,6 +133,7 @@ export function KaviHero() {
     >
       {/* Full-bleed hero photo/video background */}
       <div
+        ref={videoWrapperRef}
         style={{
           position: "absolute",
           inset: 0,
@@ -101,9 +143,14 @@ export function KaviHero() {
           pointerEvents: "none",
         }}
       >
+        {/* Separate node from the GSAP pin target: ScrollTrigger's pin logic
+            periodically restores the pinned element's own inline style, which
+            would clobber a scroll-scrubbed opacity set directly on it. */}
+        <div ref={videoFadeRef} style={{ width: "100%", height: "100%" }}>
         {HERO_VIDEO && !prefersReducedMotion ? (
           <video
             key={HERO_VIDEO}
+            ref={videoRef}
             src={HERO_VIDEO}
             autoPlay
             loop
@@ -122,6 +169,7 @@ export function KaviHero() {
             }}
           />
         ) : null}
+        </div>
       </div>
 
       {/* Dark overlay for text legibility, strongest over the text on the left */}

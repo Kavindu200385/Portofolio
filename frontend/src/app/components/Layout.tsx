@@ -8,17 +8,27 @@ import { KaviFooter } from "./KaviFooter";
 import { BackToTop } from "./BackToTop";
 import { HeroResponsiveStyles } from "./KaviHero";
 import { AboutResponsiveStyles } from "./KaviAbout";
+import { initSmoothScroll, getLenis } from "../lib/smoothScroll";
 
 /** Shared page chrome: global resets, cursor, navbar, footer, back-to-top. */
 export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
+
+  useEffect(() => {
+    const { destroy } = initSmoothScroll();
+    return destroy;
+  }, []);
 
   // Nav links elsewhere navigate to "/#<id>" — once we're on "/", scroll to that section.
   useEffect(() => {
     if (location.pathname !== "/" || !location.hash) return;
     const id = location.hash.slice(1);
     const raf = requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      const target = document.getElementById(id);
+      if (!target) return;
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(target, { offset: 0 });
+      else target.scrollIntoView({ behavior: "auto" });
     });
     return () => cancelAnimationFrame(raf);
   }, [location.pathname, location.hash]);
@@ -34,7 +44,6 @@ export function Layout({ children }: { children: ReactNode }) {
         }
 
         html {
-          scroll-behavior: smooth;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
           overflow-x: hidden;
