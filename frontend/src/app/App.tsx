@@ -1,5 +1,5 @@
 import "../styles/fonts.css";
-import { Navigate, Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import { PortfolioDataProvider } from "./data/portfolioData";
 import { AdminAuthProvider } from "./admin/AdminAuthContext";
 import { AdminRouteGuard } from "./admin/AdminRouteGuard";
@@ -10,10 +10,12 @@ import { AdminExperiencePage } from "./admin/AdminExperiencePage";
 import { AdminEducationPage } from "./admin/AdminEducationPage";
 import { AdminAboutPage } from "./admin/AdminAboutPage";
 import { Toaster } from "./components/ui/sonner";
+import { KaviAssistant } from "../components/KaviAssistant";
 import { HomePage } from "./kv/HomePage";
 import ProjectsPage from "./ProjectsPage";
 
 export default function App() {
+  const isAdmin = useLocation().pathname.startsWith("/admin");
   return (
     <PortfolioDataProvider>
       <AdminAuthProvider>
@@ -64,6 +66,7 @@ export default function App() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        {!isAdmin && <KaviAssistant apiBase={import.meta.env.VITE_API_URL ?? ""} />}
       </AdminAuthProvider>
     </PortfolioDataProvider>
   );

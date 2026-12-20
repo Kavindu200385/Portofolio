@@ -315,3 +315,19 @@ html:has(.kv) body{background:#07090E}
   .kv .stat.in::after{animation:none}
   .kv .btn,.kv .grp,.kv .mini,.kv .picwrap .pic img{transition:none}
 }
+
+/* Room for the Kavi assistant launcher, fixed bottom-right: 132px wide, 108px up to 520px */
+html:has(.kv .mnav) .kva-root{display:none}
+/* raised as well, so the assistant's teaser bubble fits underneath */
+.kv .now{right:max(var(--pad),172px);bottom:200px}
+.kv footer{padding-right:172px}
+@media (max-width:700px){
+  /* the teaser bubble would cover the hero buttons here */
+  html:has(.kv) .kva-bubble{display:none}
+  .kv .hcopy{max-width:calc(100% - var(--pad) - 160px)}
+}
+@media (max-width:520px){
+  .kv footer{padding-right:132px}
+  .kv .hcopy{max-width:none;right:var(--pad)}
+  .kv .hcopy .lead,.kv .hcopy .cta{max-width:calc(100% - 108px)}
+}
