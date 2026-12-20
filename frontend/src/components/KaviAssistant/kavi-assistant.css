@@ -4,20 +4,18 @@
 .kva-root *{box-sizing:border-box}
 
 /* ---------- launcher ---------- */
-.kva-launch{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;width:132px;padding:8px 8px 10px;border:1px solid var(--kva-line);border-radius:22px;cursor:pointer;
-  background:linear-gradient(180deg,rgba(24,34,58,.92),rgba(10,15,27,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px rgba(111,240,204,.06) inset;
-  color:inherit;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:kva-in .8s cubic-bezier(.2,.8,.2,1) both .6s}
-.kva-launch:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(111,240,204,.14)}
+.kva-launch{position:relative;display:block;width:132px;padding:0;border:0;border-radius:22px;cursor:pointer;background:none;
+  color:inherit;font:inherit;transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:kva-in .8s cubic-bezier(.2,.8,.2,1) both .6s}
+.kva-launch:hover{transform:translateY(-4px)}
 .kva-launch:focus-visible,.kva-btn:focus-visible,.kva-chip:focus-visible,.kva-send:focus-visible,.kva-x:focus-visible{outline:2px solid var(--kva-mint);outline-offset:2px}
-.kva-launch .kva-av{width:100%;height:210px;display:block;overflow:visible}
-.kva-launch .kva-tag{margin-top:2px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.01em;color:#06241d;background:linear-gradient(90deg,var(--kva-mint),var(--kva-blue));box-shadow:0 6px 18px rgba(111,240,204,.25)}
-.kva-launch .kva-view{font-size:11px;color:var(--kva-mute);margin-bottom:2px;font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em}
+.kva-launch .kva-av{width:100%;height:210px;display:block;overflow:visible;filter:drop-shadow(0 0 1px rgba(190,208,255,.55)) drop-shadow(0 0 14px rgba(124,155,255,.22))}
+.kva-launch.mini{width:72px;height:72px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#1d2b4c,#0c1220);border:2px solid rgba(111,240,204,.55);box-shadow:0 12px 34px rgba(0,0,0,.5);animation:kva-mini .6s cubic-bezier(.2,.9,.25,1) both}
+.kva-launch.mini .kva-av{height:100%;filter:none}
+@keyframes kva-mini{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
 .kva-bubble{position:absolute;right:calc(100% + 12px);bottom:96px;width:max-content;max-width:210px;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:13.5px;text-align:left;
   background:rgba(16,23,40,.95);border:1px solid var(--kva-line);box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;pointer-events:none;transition:.45s cubic-bezier(.2,.8,.2,1)}
 .kva-bubble.on{opacity:1;transform:none}
 .kva-bubble b{color:var(--kva-mint);font-weight:700}
-.kva-dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--kva-mint);box-shadow:0 0 0 0 rgba(111,240,204,.6);animation:kva-ping 2.4s infinite}
-@keyframes kva-ping{70%{box-shadow:0 0 0 10px rgba(111,240,204,0)}100%{box-shadow:0 0 0 0 rgba(111,240,204,0)}}
 @keyframes kva-in{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
 
 /* ---------- panel ---------- */
@@ -128,12 +126,12 @@
 
 @media (max-width:520px){
   .kva-root{right:10px;bottom:10px}
-  .kva-launch{width:108px;padding:6px 6px 8px;border-radius:18px}
+  .kva-launch{width:108px}
+  .kva-launch.mini{width:62px;height:62px}
   .kva-launch .kva-av{height:170px}
   .kva-bubble{max-width:170px;bottom:70px}
   .kva-panel{width:calc(100vw - 20px);height:min(86dvh,640px);border-radius:22px}
 }
 @media (prefers-reduced-motion:reduce){
   .kva-root *,.kva-root *::before{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-  .kva-dot{animation:none}
 }

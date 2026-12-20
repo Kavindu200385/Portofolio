@@ -18,6 +18,9 @@ interface Props {
 
 const bold = (t: string) =>
   t.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith('**') ? <b key={i}>{p.slice(2, -2)}</b> : <React.Fragment key={i}>{p}</React.Fragment>));
+/** The full-body launcher shrinks to a round face this long after the page loads; a refresh resets it. */
+const MINI_AFTER_MS = 3 * 60 * 1000;
+
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 function Btn({ a, sm }: { a: Action; sm?: boolean }) {
@@ -55,6 +58,7 @@ export function KaviAssistant({ apiBase = '', knowledge, teaser = 'Hi! Ask me ab
   const [state, setState] = useState<AvatarState>('idle');
   const [teaserOn, setTeaserOn] = useState(false);
   const [idleWave, setIdleWave] = useState(false);
+  const [mini, setMini] = useState(false);
   const ctx = useRef<Ctx>({});
   const idc = useRef(0);
   const logRef = useRef<HTMLDivElement>(null);
@@ -71,15 +75,20 @@ export function KaviAssistant({ apiBase = '', knowledge, teaser = 'Hi! Ask me ab
   }, [apiBase, knowledge]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  useEffect(() => {
+    const t = window.setTimeout(() => setMini(true), MINI_AFTER_MS);
+    return () => clearTimeout(t);
+  }, []);
+
   /* launcher life: teaser bubble + occasional wave */
   useEffect(() => {
-    if (open || !teaser) return;
+    if (open || mini || !teaser) return;
     const a = window.setTimeout(() => setTeaserOn(true), 3200);
     const b = window.setTimeout(() => setTeaserOn(false), 11000);
     return () => { clearTimeout(a); clearTimeout(b); setTeaserOn(false); };
-  }, [open, teaser]);
+  }, [open, mini, teaser]);
   useEffect(() => {
-    if (open || reduced()) return;
+    if (open || mini || reduced()) return;
     let off: number;
     const loop = () => {
       setIdleWave(true);
@@ -87,7 +96,7 @@ export function KaviAssistant({ apiBase = '', knowledge, teaser = 'Hi! Ask me ab
     };
     let next = window.setTimeout(loop, 1800);
     return () => { clearTimeout(next); clearTimeout(off); setIdleWave(false); };
-  }, [open]);
+  }, [open, mini]);
 
   /* scroll to bottom */
   useEffect(() => { const el = logRef.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs, busy, chips]);
@@ -149,12 +158,9 @@ export function KaviAssistant({ apiBase = '', knowledge, teaser = 'Hi! Ask me ab
   return (
     <div className="kva-root" data-kavi>
       {!open && (
-        <button type="button" className={`kva-launch ${idleWave ? 'kva-idlewave' : ''}`} onClick={openPanel} aria-label={`Open chat assistant to ask about ${first}`}>
-          <span className="kva-dot" aria-hidden />
+        <button type="button" className={`kva-launch ${mini ? 'mini' : ''} ${idleWave ? 'kva-idlewave' : ''}`} onClick={openPanel} aria-label={`Open chat assistant to ask about ${first}`}>
           {teaser && <span className={`kva-bubble ${teaserOn ? 'on' : ''}`} aria-hidden>{bold(teaser)}</span>}
-          <span className="kva-view">View all</span>
-          <Avatar state={idleWave ? 'idle' : 'idle'} view="full" className={idleWave ? 'kva-idlewave' : ''} />
-          <span className="kva-tag">Ask Kavi</span>
+          <Avatar state="idle" view={mini ? 'bust' : 'full'} className={idleWave ? 'kva-idlewave' : ''} />
         </button>
       )}
 
