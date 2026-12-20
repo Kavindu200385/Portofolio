@@ -1,5 +1,5 @@
 import "../styles/fonts.css";
-import { Navigate, Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import { PortfolioDataProvider } from "./data/portfolioData";
 import { AdminAuthProvider } from "./admin/AdminAuthContext";
 import { AdminRouteGuard } from "./admin/AdminRouteGuard";
@@ -10,67 +10,18 @@ import { AdminExperiencePage } from "./admin/AdminExperiencePage";
 import { AdminEducationPage } from "./admin/AdminEducationPage";
 import { AdminAboutPage } from "./admin/AdminAboutPage";
 import { Toaster } from "./components/ui/sonner";
-import { Layout } from "./components/Layout";
-import { KaviHero } from "./components/KaviHero";
-import { KaviAbout } from "./components/KaviAbout";
-import { KaviFeaturedWork } from "./components/KaviFeaturedWork";
-import { KaviTimeline } from "./components/KaviTimeline";
-import { KaviSkills } from "./components/KaviSkills";
-import { KaviWorks } from "./components/KaviWorks";
-import { KaviContact } from "./components/KaviContact";
+import { KaviAssistant } from "../components/KaviAssistant";
+import { HomePage } from "./kv/HomePage";
 import ProjectsPage from "./ProjectsPage";
 
-function PortfolioPage() {
-  return (
-    <Layout>
-      <KaviHero />
-
-      <div style={{ padding: "0 24px" }}>
-        <div className="section-divider" />
-      </div>
-
-      <KaviAbout />
-
-      <div style={{ padding: "0 24px" }}>
-        <div className="section-divider" />
-      </div>
-
-      <KaviFeaturedWork />
-
-      <div style={{ padding: "0 24px" }}>
-        <div className="section-divider" />
-      </div>
-
-      <KaviTimeline />
-
-      <div style={{ padding: "0 24px" }}>
-        <div className="section-divider" />
-      </div>
-
-      <KaviSkills />
-
-      <div style={{ padding: "0 24px" }}>
-        <div className="section-divider" />
-      </div>
-
-      <KaviWorks />
-
-      <div style={{ padding: "0 24px" }}>
-        <div className="section-divider" />
-      </div>
-
-      <KaviContact />
-    </Layout>
-  );
-}
-
 export default function App() {
+  const isAdmin = useLocation().pathname.startsWith("/admin");
   return (
     <PortfolioDataProvider>
       <AdminAuthProvider>
         <Toaster />
         <Routes>
-          <Route path="/" element={<PortfolioPage />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route
@@ -115,6 +66,7 @@ export default function App() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        {!isAdmin && <KaviAssistant apiBase={import.meta.env.VITE_API_URL ?? ""} />}
       </AdminAuthProvider>
     </PortfolioDataProvider>
   );

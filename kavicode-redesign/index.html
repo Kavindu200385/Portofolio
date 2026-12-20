@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavindu Sandaruwan — Full-Stack & DevOps Engineer</title>
+<meta name="description" content="Portfolio of Kavindu Sandaruwan, a full-stack and DevOps engineer in Sri Lanka building scalable systems with React, NestJS, Docker and CI/CD.">
+<meta name="theme-color" content="#07090E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07090E; --panel:#0D121C; --panel2:#121A28; --line:rgba(255,255,255,.09);
+  --text:#EEF2FF; --muted:#94A0B8; --blue:#7C9BFF; --mint:#6FF0CC;
+  --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --pad:clamp(20px,5vw,80px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+::selection{background:rgba(124,155,255,.4)}
+
+/* ambient background */
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
+.amb i:nth-child(1){width:46vw;height:46vw;left:-12vw;top:-8vw;background:radial-gradient(closest-side,rgba(124,155,255,.35),transparent);animation:fl1 26s ease-in-out infinite}
+.amb i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:38vh;background:radial-gradient(closest-side,rgba(111,240,204,.2),transparent);animation:fl2 32s ease-in-out infinite}
+.amb i:nth-child(3){width:50vw;height:50vw;left:25vw;bottom:-24vw;background:radial-gradient(closest-side,rgba(155,124,255,.22),transparent);animation:fl1 38s ease-in-out infinite reverse}
+@keyframes fl1{50%{transform:translate(7vw,5vh) scale(1.1)}}
+@keyframes fl2{50%{transform:translate(-8vw,-6vh) scale(.92)}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(124,155,255,.12),transparent);opacity:0;transition:opacity .6s;will-change:transform}
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:90;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--mint))}
+
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:80;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;
+  padding:9px 10px 9px 20px;border-radius:999px;border:1px solid transparent;transition:background .5s var(--ease),border-color .5s,backdrop-filter .5s,box-shadow .5s}
+.nav.solid{background:rgba(13,18,28,.62);border-color:var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 60px -30px #000}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font-style:normal;font-size:17px;background:linear-gradient(135deg,var(--blue),var(--mint));color:#07090E}
+.links{display:flex;gap:6px}
+.links a{padding:8px 16px;border-radius:999px;font-size:15px;color:var(--muted);transition:color .3s,background .3s}
+.links a:hover,.links a.on{color:var(--text);background:rgba(255,255,255,.07)}
+.navr{display:flex;align-items:center;gap:8px}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;
+  transition:transform .5s var(--ease),background .3s,border-color .3s,box-shadow .4s}
+.btn.pri{background:var(--text);color:#07090E}
+.btn.pri:hover{background:#fff;box-shadow:0 14px 50px -12px rgba(124,155,255,.9)}
+.btn.out{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.btn.out:hover{border-color:var(--mint);background:rgba(111,240,204,.07)}
+.btn.sm{padding:10px 20px;font-size:14.5px}
+.btn .ar{transition:transform .4s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+
+/* hero */
+.hero{position:relative;z-index:1;height:100vh;height:100svh;min-height:640px;overflow:hidden}
+.hv{position:absolute;top:0;right:0;height:100%;width:min(76vw,1500px);will-change:transform,opacity;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 40%),linear-gradient(180deg,#000 70%,transparent);mask-composite:intersect}
+.hv video{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.85) brightness(.85) contrast(1.05)}
+.hshade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,14,.5),transparent 24%,transparent 62%,var(--ink) 100%)}
+.hcopy{position:absolute;left:var(--pad);bottom:clamp(70px,11vh,120px);max-width:min(900px,86vw);z-index:2}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-weight:800;font-size:clamp(40px,6.2vw,100px);line-height:.98;letter-spacing:-.038em;margin:18px 0 20px}
+h1 .l2{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.88em;letter-spacing:-.01em;padding-bottom:.08em;
+  background:linear-gradient(90deg,var(--blue),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.5vw,20px);color:#C6CFE4;max-width:500px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.now{position:absolute;right:var(--pad);bottom:clamp(70px,11vh,120px);z-index:2;display:flex;align-items:center;gap:14px;padding:14px 20px 14px 16px;border-radius:20px;
+  border:1px solid var(--line);background:rgba(13,18,28,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:320px}
+.now .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(111,240,204,.6);animation:pulse 2.4s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(111,240,204,0)}100%{box-shadow:0 0 0 0 rgba(111,240,204,0)}}
+.now small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.now b{font-weight:600;font-size:15px;line-height:1.3;display:block}
+.scroll{position:absolute;left:50%;bottom:26px;z-index:2;width:1px;height:44px;background:linear-gradient(var(--mint),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* sections */
+.sec{position:relative;z-index:2;padding:clamp(90px,12vw,170px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+h2.t{font-weight:800;font-size:clamp(36px,5.2vw,82px);line-height:1;letter-spacing:-.038em;margin:16px 0 0}
+h2.t em{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;color:var(--mint)}
+.sub{color:var(--muted);max-width:560px;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);color:#C0CADF;background:rgba(255,255,255,.03)}
+
+.js .rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none;filter:none}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(34px,6vw,100px);margin-top:60px;align-items:center}
+.pic{position:relative;aspect-ratio:4/5;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:#000;z-index:1}
+.pic img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(7,9,14,.92))}
+.badge{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.badge b{display:block;font-size:18px}.badge span{font-size:13.5px;color:var(--muted)}
+.about p{color:#C6CFE4;margin-bottom:18px;max-width:640px}
+.about blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(23px,2.5vw,34px);line-height:1.25;border-left:2px solid var(--mint);padding-left:22px;margin:30px 0;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:70px}
+.stat{padding:28px 24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.stat b{display:block;font-weight:800;font-size:clamp(38px,4.6vw,64px);line-height:1;letter-spacing:-.035em;background:linear-gradient(90deg,var(--blue),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:10px;font-size:14.5px;color:var(--muted)}
+
+/* about animations */
+.split .mw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.split .mw>span{display:inline-block;transform:translateY(112%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--k,0)*.09s)}
+.split.in .mw>span{transform:none}
+.split .mw em{display:inline-block}
+.picwrap{position:relative;opacity:0;transition:opacity .4s}
+.picwrap.in{opacity:1}
+.picwrap .pic{clip-path:inset(100% 0 0 0 round 32px);transition:clip-path 1.5s var(--ease)}
+.picwrap.in .pic{clip-path:inset(0 0 0 0 round 32px)}
+.picwrap .pic img{filter:brightness(.7);transition:filter 1.6s var(--ease)}
+.picwrap.in .pic img{filter:none}
+.halo{position:absolute;inset:-14px;border-radius:44px;overflow:hidden;opacity:0;filter:blur(18px);transition:opacity 1.6s .5s;pointer-events:none}
+.picwrap.in .halo{opacity:.55}
+.halo::before{content:"";position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:conic-gradient(from 0deg,transparent 0 55%,var(--blue) 70%,var(--mint) 85%,transparent 100%);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.fch{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(13,18,28,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-family:var(--mono);font-size:12.5px;
+  opacity:0;transform:translateY(20px) scale(.9);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.9s + var(--k)*.18s)}
+.fch::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.picwrap.in .fch{opacity:1;transform:none;animation:bob 6s ease-in-out infinite;animation-delay:calc(var(--k)*-1.7s)}
+@keyframes bob{50%{translate:0 -12px}}
+.fch.a{left:-22px;top:14%}.fch.b{right:-22px;top:46%}.fch.c{right:16%;bottom:-18px}
+.hl .w{color:rgba(198,207,228,.26);transition:color .6s var(--ease)}
+.hl .w.l{color:#E3E9FA}
+.about blockquote{position:relative;border-left:0}
+.about blockquote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--mint),var(--blue));transform:scaleY(0);transform-origin:top;transition:transform 1.4s var(--ease) .3s}
+.about blockquote.in::before{transform:scaleY(1)}
+.pop .chip{opacity:0;transform:scale(.8) translateY(10px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .3s;transition-delay:calc(var(--k)*.09s)}
+.pop.in .chip{opacity:1;transform:none}
+.pop .chip:hover{border-color:var(--mint)}
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-20deg);opacity:0}
+.stat.in::after{animation:sweep 1.6s var(--ease) .4s 1}
+@keyframes sweep{0%{left:-60%;opacity:1}100%{left:140%;opacity:1}}
+
+/* work: stacked cards */
+.stack{margin-top:56px}
+.pc{position:sticky;top:calc(88px + var(--i) * 16px);margin-bottom:clamp(40px,10vh,110px)}
+.pci{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,56px);padding:clamp(22px,3vw,40px);border-radius:34px;border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:0 40px 100px -50px #000;transform-origin:50% 0;will-change:transform,filter;min-height:min(64vh,560px)}
+.pci .tx{display:flex;flex-direction:column;justify-content:center}
+.pn{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;color:var(--mint);text-transform:uppercase}
+.pci h3{font-size:clamp(26px,3.2vw,46px);letter-spacing:-.03em;line-height:1.08;margin:12px 0 14px}
+.pci .sd{color:#C0CADF;max-width:480px}
+.pci .chips{margin:22px 0 24px}
+.pci details{margin-bottom:24px;color:var(--muted);font-size:15.5px;max-width:520px}
+.pci summary{cursor:pointer;color:var(--text);font-weight:600;list-style:none;display:inline-flex;gap:8px;align-items:center}
+.pci summary::-webkit-details-marker{display:none}
+.pci summary::after{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);transition:transform .4s var(--ease)}
+.pci details[open] summary::after{transform:rotate(45deg)}
+.pci details p{margin-top:12px}
+.shot{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;align-self:center;aspect-ratio:16/10}
+.shot img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;object-position:top left;will-change:transform}
+.priv{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.more{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mini{padding:22px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02);transition:border-color .4s,transform .5s var(--ease),background .4s}
+.mini:hover{border-color:rgba(111,240,204,.5);transform:translateY(-5px);background:rgba(111,240,204,.04)}
+.mini small{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.mini h4{font-size:19px;margin:6px 0;letter-spacing:-.01em}.mini p{font-size:14.5px;color:var(--muted);line-height:1.5}
+
+/* journey */
+.jgrid{display:grid;grid-template-columns:4fr 8fr;gap:clamp(30px,6vw,100px)}
+.jstick{position:sticky;top:120px;align-self:start}
+.tl{position:relative;padding-left:40px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl .fill{position:absolute;left:8px;top:8px;width:1px;height:calc(100% - 16px);background:linear-gradient(var(--blue),var(--mint));transform:scaleY(var(--tp,0));transform-origin:top}
+.ti{position:relative;padding:0 0 52px}.ti:last-child{padding-bottom:0}
+.ti::before{content:"";position:absolute;left:-39px;top:9px;width:15px;height:15px;border-radius:50%;background:var(--ink);border:2px solid var(--mint);box-shadow:0 0 0 6px rgba(111,240,204,.1)}
+.when{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.ti h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.15;margin:6px 0 2px}
+.org{color:var(--muted)}
+.ti p{color:#C6CFE4;max-width:680px;margin-top:12px;font-size:16.5px}
+.certs{margin-top:54px;padding:26px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.02)}
+.certs h3{font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+
+/* skills */
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:54px}
+.grp{position:relative;padding:28px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));overflow:hidden;transition:border-color .5s,transform .6s var(--ease)}
+.grp:hover{border-color:rgba(124,155,255,.55);transform:translateY(-6px)}
+.grp::before{content:attr(data-n);position:absolute;right:18px;top:6px;font-weight:800;font-size:84px;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09)}
+.grp h3{font-size:22px;letter-spacing:-.02em}
+.grp>small{display:block;color:var(--muted);font-size:14px;margin:4px 0 20px;max-width:190px}
+.marq{margin-top:70px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mrow{display:flex;gap:44px;width:max-content;font-weight:800;font-size:clamp(28px,4vw,54px);letter-spacing:-.03em;line-height:1.3;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.26);animation:mq 40s linear infinite}
+.mrow.r{animation-direction:reverse;animation-duration:48s;-webkit-text-stroke-color:rgba(124,155,255,.5)}
+.mrow span::after{content:"✦";margin-left:44px;color:var(--mint);-webkit-text-stroke:0;font-size:.5em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* contact */
+.contact{text-align:center;overflow:hidden}
+.contact h2{font-weight:800;font-size:clamp(56px,13vw,200px);line-height:.92;letter-spacing:-.05em}
+.contact h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;background:linear-gradient(90deg,var(--blue),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.contact .sub{margin:24px auto 0}
+.mail{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.mail a{font-size:clamp(18px,3vw,36px);font-weight:600;letter-spacing:-.02em;border-bottom:2px solid var(--blue);overflow-wrap:anywhere}
+.mail a:hover{border-color:var(--mint)}
+.soc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:38px}
+.phone{margin-top:26px;color:var(--muted);font-family:var(--mono);font-size:14px}
+footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:30px var(--pad);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer nav{display:flex;gap:22px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:120;background:var(--mint);color:#07090E;font-weight:600;padding:12px 22px;border-radius:999px;transition:.5s var(--ease);pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:1000px){
+  .links{display:none}.menu{display:block}
+  .about{grid-template-columns:1fr}.pic{max-width:440px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .groups{grid-template-columns:repeat(2,1fr)}
+  .jgrid{grid-template-columns:1fr}.jstick{position:static}
+  .pc{position:relative;top:auto!important;margin-bottom:22px}
+  .pci{grid-template-columns:1fr;min-height:0}
+  .shot{order:-1}
+  .now{display:none}
+  .fch.a{left:10px}.fch.b{right:10px}
+}
+.nav.open .links{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;align-items:center;gap:20px;background:rgba(7,9,14,.97);border-radius:0}
+.nav.open .links a{font-size:28px;color:var(--text)}
+@media (max-width:700px){
+  body{font-size:16px}
+  .nav{top:10px;padding-left:14px}
+  .hero{min-height:680px}
+  .hv{width:100%;height:62%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-composite:source-over;mask-composite:add}
+  .hv video{object-position:54% 8%}
+  .hshade{background:linear-gradient(180deg,rgba(7,9,14,.45),transparent 22%)}
+  .hcopy{bottom:50px}
+  .cta .btn{flex:1 1 auto}
+  .btn.sm.hide-m{display:none}
+  .scroll{display:none}
+  .groups{grid-template-columns:1fr}
+  .stat{padding:22px 18px}
+  .contact h2{font-size:clamp(52px,17vw,120px)}
+  footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .amb i,.mrow,.scroll,.now .dot{animation:none}
+  .js .rv{opacity:1;transform:none;filter:none;transition:none}
+  .split .mw>span,.pop .chip,.fch{transform:none;opacity:1;transition:none;animation:none}
+  .picwrap,.picwrap .pic{opacity:1;clip-path:none;transition:none}.halo::before{animation:none}
+  .hl .w{color:#E3E9FA}.about blockquote::before{transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="glow" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="KaviCode home"><i>K</i>KaviCode</a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="navr">
+    <a class="btn pri sm hide-m" href="media/cv.pdf" target="_blank" rel="noopener">Resume <span class="ar">↓</span></a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hv" id="hv"><video id="hvid" muted loop playsinline preload="auto" poster="media/hero.jpg" src="media/hero.mp4"></video></div>
+  <div class="hshade"></div>
+  <div class="hcopy" id="hcopy">
+    <p class="eyebrow rv">Colombo · Sri Lanka</p>
+    <h1 class="rv" style="--d:.1s">Kavindu Sandaruwan.<span class="l2">Full-Stack &amp; DevOps Engineer.</span></h1>
+    <p class="lead rv" style="--d:.2s">Based in Sri Lanka. Building scalable, intelligent systems for the cloud.</p>
+    <div class="cta rv" style="--d:.3s">
+      <a class="btn pri" href="#work">View my work <span class="ar">↓</span></a>
+      <a class="btn out" href="#about">About me</a>
+    </div>
+  </div>
+  <div class="now rv" style="--d:.5s"><span class="dot"></span><div><small>Currently</small><b>Junior Full-Stack Developer, Galileo Ventures</b></div></div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <p class="eyebrow rv">About</p>
+    <h2 class="t split rv2" aria-label="Reliable first, then beautiful."><span class="mw" style="--k:0" aria-hidden="true"><span>Reliable</span></span> <span class="mw" style="--k:1" aria-hidden="true"><span>first,</span></span> <span class="mw" style="--k:2" aria-hidden="true"><span><em>then</em></span></span> <span class="mw" style="--k:3" aria-hidden="true"><span>beautiful.</span></span></h2>
+    <div class="about">
+      <div class="picwrap rv2"><div class="halo" aria-hidden="true"></div>
+        <div class="pic"><img src="media/me.jpg" alt="Portrait of Kavindu Sandaruwan" width="900" height="1248" loading="lazy" id="pimg">
+        <div class="badge"><b>BSc (Hons) Computer Science</b><span>University of Plymouth · NSBM Green University</span></div></div>
+        <span class="fch a" style="--k:0" aria-hidden="true">React</span><span class="fch b" style="--k:1" aria-hidden="true">NestJS</span><span class="fch c" style="--k:2" aria-hidden="true">Docker</span></div>
+      <div>
+        <p class="hl">I'm a full-stack developer with a Computer Science degree from the University of Plymouth, delivered through NSBM Green University in Sri Lanka. I currently work as a Junior Full-Stack Web Developer at Galileo Ventures in Colombo, after a year as a Software Engineer Intern at Toyota Lanka.</p>
+        <p class="hl">My interest sits where full-stack development meets DevOps: building and shipping real applications, containerizing services, and setting up CI/CD pipelines that make releases uneventful.</p>
+        <p class="hl">I keep sharpening the whole stack, from clean, responsive frontends to scalable backends and cloud-native infrastructure, because every project is a step toward systems that are fast, resilient and built to last.</p>
+        <blockquote class="rv">“I care more about shipping something that works reliably than something that just looks good in a demo.”</blockquote>
+        <div class="chips pop rv2"><span class="chip">Research</span><span class="chip">AI</span><span class="chip">Cloud</span><span class="chip">Full Stack</span></div>
+        <div class="cta rv"><a class="btn pri" href="media/cv.pdf" target="_blank" rel="noopener">Download resume <span class="ar">↓</span></a><a class="btn out" href="#journey">My journey <span class="ar">→</span></a></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b data-count="7" data-suf="+">0</b><span>Projects built</span></div>
+      <div class="stat rv" style="--d:.08s"><b data-count="17">0</b><span>Tools &amp; technologies</span></div>
+      <div class="stat rv" style="--d:.16s"><b data-count="1" data-suf="+">0</b><span>Years in industry</span></div>
+      <div class="stat rv" style="--d:.24s"><b>2:1</b><span>BSc (Hons), Plymouth</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <p class="eyebrow rv">Portfolio</p>
+    <h2 class="t rv">Selected <em>work</em></h2>
+    <p class="sub rv">Projects I led or built with a team, from e-commerce to internal business systems.</p>
+    <div class="stack" id="stack"></div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<section class="sec" id="journey">
+  <div class="wrap jgrid">
+    <div class="jstick"><p class="eyebrow rv">Experience &amp; education</p><h2 class="t rv">My <em>journey</em></h2>
+      <p class="sub rv">From retail floor to production servers, with a degree along the way.</p></div>
+    <div>
+      <div class="tl" id="tl"><div class="fill"></div>
+        <div class="ti rv"><div class="when">Oct 2026 — Present</div><h3>Junior Full-Stack Web Developer</h3><div class="org">Galileo Ventures (Pvt) Ltd · Colombo</div><p>Building and maintaining web applications across the full stack as part of a product team.</p></div>
+        <div class="ti rv"><div class="when">Oct 2025 — Jul 2026</div><h3>Software Engineer Intern</h3><div class="org">Toyota Lanka</div><p>Contributed to a production digital platform and supported hosting, deployment and maintenance across enterprise systems, including CRM and dashboards. Managed MySQL databases and live releases through GitHub Actions and cPanel, and resolved a backend dependency conflict on the production server with no downtime.</p></div>
+        <div class="ti rv"><div class="when">Jun 2025 — Oct 2025</div><h3>Sales Intern</h3><div class="org">Toyota Lanka · VCMS (AutoStream)</div><p>Connected car dealerships and individual sellers with the AutoStream platform, handling vehicle details and publishing listings, and building client relationships that kept ad uploads running smoothly.</p></div>
+        <div class="ti rv"><div class="when">Aug 2024 — Dec 2024</div><h3>Part-Time Worker</h3><div class="org">Cargills Food City · Hanwella</div><p>Helped customers, kept the store organised and supported inventory, working with the team to hit daily sales goals in a fast-paced retail setting.</p></div>
+        <div class="ti rv"><div class="when">Oct 2023 — Dec 2026</div><h3>BSc (Hons) Computer Science</h3><div class="org">University of Plymouth · via NSBM Green University</div><p>Graduated with Second Class Upper Division honours under the transnational education partnership with the University of Plymouth, UK. Final-year research project: an AI-powered child malnutrition risk assessment system.</p></div>
+      </div>
+      <div class="certs rv"><h3>Certifications &amp; memberships</h3>
+        <div class="chips"><span class="chip">Multicloud Network Associate</span><span class="chip">Networking Basics</span><span class="chip">LFS162 · DevOps &amp; SRE</span><span class="chip">IEEE member</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap">
+    <p class="eyebrow rv">Capabilities</p>
+    <h2 class="t rv">Tools &amp; <em>technologies</em></h2>
+    <div class="groups" id="groups"></div>
+    <div class="marq rv" aria-hidden="true"><div class="mrow" id="m1"></div><div class="mrow r" id="m2"></div></div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv" style="justify-content:center">Contact</p>
+    <h2 class="rv" style="margin-top:14px">Say <em>hello.</em></h2>
+    <p class="sub rv">I'm open to new opportunities in cloud infrastructure, DevOps and full-stack engineering. Whether it's a role, an internship or an interesting project, I'd love to hear from you.</p>
+    <div class="mail rv"><a href="mailto:kavindu2003sandaruwan@gmail.com" id="email">kavindu2003sandaruwan@gmail.com</a><button class="btn out sm" id="copy">Copy</button></div>
+    <div class="soc rv">
+      <a class="btn pri" href="https://wa.me/94742256408" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn out" href="https://www.linkedin.com/in/kavindu-sandaruwan-54354128a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn out" href="https://github.com/Kavindu200385" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn out" href="mailto:kavindu2003sandaruwan@gmail.com">Email</a>
+    </div>
+    <p class="phone rv">+94 74 225 6408 · Sri Lanka</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Kavindu Sandaruwan · Designed and built by Kavindu Sandaruwan</span>
+  <nav aria-label="Footer"><a href="https://github.com/Kavindu200385" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/kavindu-sandaruwan-54354128a/" target="_blank" rel="noopener">LinkedIn</a></nav>
+</footer>
+<div class="toast" id="toast" role="status">Email copied</div>
+
+<script>
+(function () {
+'use strict';
+var D = document, W = window;
+D.documentElement.classList.add('js');
+var RM = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE = W.matchMedia('(hover:hover) and (pointer:fine)').matches;
+function $(s, r) { return (r || D).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+var PROJECTS = [
+ { name:'TechWave', full:'TechWave: Modern Laptop E-commerce Platform', type:'Team project', img:'media/techwave.jpg',
+   short:'A modern laptop e-commerce platform built with React, TypeScript, NestJS and MySQL.',
+   long:'A dark-themed React 18 and TypeScript storefront powered by Vite, Tailwind CSS, Framer Motion, React Router, Zustand and Axios. Shoppers browse and filter the catalog, manage a cart and wishlist, place and track orders, leave reviews, check out with integrated payments and use a real-time AI chatbot for support. Admins get a full dashboard for products, orders, users and analytics. The NestJS back end exposes a secure REST API with JWT and Passport.js, TypeORM on MySQL, and class-validator across the full order lifecycle.',
+   gh:'https://github.com/Kavindu200385/TechWave-Modern-Laptop-E-commerce-Platform', live:'', stack:['React','TypeScript','Vite','Tailwind CSS','Framer Motion','NestJS','TypeORM','MySQL','JWT'] },
+ { name:'Sales Installment Management System', full:'Sales Installment Management System', type:'Team project', img:'media/installments.jpg',
+   short:'A full-stack sales and installment platform with role-based access, payments, reminders and reporting.',
+   long:'A NestJS backend API and a React 18 + Vite frontend built to manage installment-based sales end to end. It includes JWT authentication with role-based access control (Owner, Super Admin, Admin, Ref), customer management, registration approvals, payment tracking and history, card issue tracking and returns, scheduled reminders, and reporting dashboards with analytics. The backend uses TypeORM with MySQL (PostgreSQL supported), Passport JWT, class-validator and Swagger; the frontend uses TypeScript, Tailwind CSS, Radix UI, Recharts, React Hook Form and Zod.',
+   gh:'', live:'', stack:['NestJS','TypeORM','MySQL','React','TypeScript','Tailwind CSS','Recharts','JWT'] },
+ { name:'FindWORK WebApp', full:'FindWORK WebApp', type:'Team project', img:'media/findwork.jpg',
+   short:'A full-stack job discovery platform connecting job seekers with employers.',
+   long:'Built to connect job seekers, employers, freelancers and contractors in one place. Users discover roles, filter listings in real time, and manage their profile and applications through a responsive dashboard. A React and Next.js front end pairs with MongoDB on the back end, plus authentication so accounts and data stay protected.',
+   gh:'https://github.com/plymouth-projects/findwork-webapp', live:'https://findwork-webapp.vercel.app', stack:['React','Next.js','MongoDB','Tailwind CSS','Docker'] },
+ { name:'Vehicle Parts Inventory System', full:'Vehicle Parts Inventory System', type:'Solo project', img:'media/parts.jpg',
+   short:'A full-stack web app to manage vehicle parts with CRUD, filtering and real-time stock status.',
+   long:'Full CRUD, search and filters by name, type or status, and real-time stock status so levels stay accurate as data changes. The backend is a RESTful API built with Node.js and Express on MySQL, with structured error handling, CORS for the React client and dotenv configuration. The front end uses React with Axios and CSS for a responsive layout across devices.',
+   gh:'https://github.com/Kavindu200385/Vehicle-Parts-Inventory-System', live:'', stack:['React','Axios','CSS','Node.js','Express','MySQL'] },
+ { name:'Furni Furniture Store', full:'Furni: Furniture Ecommerce Website (Frontend Demo)', type:'Solo project', img:'media/furni.jpg',
+   short:'A modern, responsive furniture e-commerce front end built with React, TypeScript and Tailwind CSS.',
+   long:'A frontend-only demo using React 18, TypeScript and Tailwind CSS: a clean responsive UI, mock product data, a shopping cart, mock authentication with demo accounts, and a catalog with filtering by category. It also includes a demo admin dashboard and supporting pages like About, Services, Blog and Contact, wired with React Router and React Query for an app-like feel without a backend.',
+   gh:'https://github.com/Kavindu200385/Furni-Furniture-Ecommerce-Website', live:'', stack:['React','TypeScript','Tailwind CSS','Radix UI','Vite','React Query'] },
+ { name:'Travel Agency Website', full:'Travel Agency Website', type:'Team project', img:'media/travel.jpg',
+   short:'A travel agency system for browsing destinations, booking tours and managing inquiries.',
+   long:'A complete e-commerce solution for a travel agency. Customers browse destinations, make bookings and contact the agency through an integrated form. Admins manage bookings through phpMyAdmin, and every inquiry from the contact form is sent to the agency by Gmail for quick replies. It focuses on usability and efficient data handling for small to medium-scale travel businesses.',
+   gh:'https://github.com/Kavindu200385/Travel-Agency-Website', live:'', stack:['HTML','CSS','JavaScript','PHP','MySQL'] },
+ { name:'KaviCode Portfolio', full:'KaviCode Portfolio (v1)', type:'Solo project', img:'media/portfolio.jpg',
+   short:'The first version of this portfolio, built with React, Vite and Framer Motion.',
+   long:'A personal portfolio built with React, Vite, TypeScript, Tailwind CSS and Framer Motion. It presents work, skills and contact in a cohesive dark UI with smooth transitions. React Router ties the views together, and the project is set up to talk to a backend API when deployed.',
+   gh:'https://github.com/Kavindu200385/Portofolio', live:'https://kavicode.vercel.app', stack:['React','Vite','TypeScript','Framer Motion','Tailwind CSS'] }
+];
+var MORE = [
+ { k:'Research', n:'CMRAS', d:'AI child malnutrition risk assessment. XGBoost model on WHO growth standards, 99.83% accuracy, written up as an IEEE-format paper.', u:'https://github.com/Kavindu200385/child-malnutrition-ai' },
+ { k:'Open source', n:'IoT Telemetry Ingestor', d:'A NestJS service that ingests IoT telemetry data.', u:'https://github.com/Kavindu200385/telemetry-ingestor' },
+ { k:'Live client site', n:'Ahasna Marketing', d:'Marketing website built and delivered for a client.', u:'https://ahasnamarketing.site' },
+ { k:'Live client site', n:'rookantha.com', d:'A musician’s website with an event booking feature.', u:'https://rookantha.com' }
+];
+var GROUPS = [
+ { n:'Frontend', d:'Interfaces that are fast and responsive.', t:['React','Next.js','TypeScript','JavaScript','Tailwind CSS','HTML','CSS','Figma'] },
+ { n:'Backend', d:'Typed, structured APIs and data.', t:['NestJS','Node.js','Express','Python','MySQL','MongoDB','REST APIs'] },
+ { n:'DevOps', d:'Repeatable builds and releases.', t:['Docker','GitHub Actions','CI/CD','Linux VPS','cPanel','Git & GitHub'] },
+ { n:'Workflow', d:'How I build day to day.', t:['Cursor','Claude','GitHub Copilot','VS Code','Agile / Scrum'] }
+];
+
+/* build */
+var stack = $('#stack');
+PROJECTS.forEach(function (p, i) {
+  var links = '';
+  if (p.live) links += '<a class="btn pri sm" href="' + p.live + '" target="_blank" rel="noopener">Live demo <span class="ar">↗</span></a>';
+  if (p.gh) links += '<a class="btn out sm" href="' + p.gh + '" target="_blank" rel="noopener">GitHub <span class="ar">↗</span></a>';
+  if (!links) links = '<span class="priv">Private repository</span>';
+  var d = D.createElement('article'); d.className = 'pc'; d.style.setProperty('--i', i);
+  d.innerHTML = '<div class="pci"><div class="tx"><span class="pn">0' + (i + 1) + ' · ' + p.type + '</span><h3>' + p.full + '</h3><p class="sd">' + p.short + '</p>' +
+    '<div class="chips">' + p.stack.slice(0, 7).map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('') + '</div>' +
+    '<details><summary>More details</summary><p>' + p.long + '</p></details><div class="cta" style="margin-top:0">' + links + '</div></div>' +
+    '<div class="shot"><img src="' + p.img + '" alt="' + p.name + ' screenshot" loading="lazy"></div></div>';
+  stack.appendChild(d);
+});
+var moreEl = $('#more');
+MORE.forEach(function (m, i) {
+  var a = D.createElement('a'); a.className = 'mini rv'; a.style.setProperty('--d', (i * .08) + 's'); a.href = m.u; a.target = '_blank'; a.rel = 'noopener';
+  a.innerHTML = '<small>' + m.k + '</small><h4>' + m.n + ' ↗</h4><p>' + m.d + '</p>'; moreEl.appendChild(a);
+});
+var gEl = $('#groups');
+GROUPS.forEach(function (g, i) {
+  var d = D.createElement('div'); d.className = 'grp rv'; d.setAttribute('data-n', '0' + (i + 1)); d.style.setProperty('--d', (i * .08) + 's');
+  d.innerHTML = '<h3>' + g.n + '</h3><small>' + g.d + '</small><div class="chips">' + g.t.map(function (t) { return '<span class="chip">' + t + '</span>'; }).join('') + '</div>';
+  gEl.appendChild(d);
+});
+var names = ['React','Next.js','TypeScript','NestJS','Node.js','Docker','GitHub Actions','MySQL','Linux','Python','Tailwind CSS','CI/CD','MongoDB','Figma'];
+function fillRow(el, arr) { var h = ''; arr.concat(arr).forEach(function (n) { h += '<span>' + n + '</span>'; }); el.innerHTML = h; }
+fillRow($('#m1'), names); fillRow($('#m2'), names.slice().reverse());
+
+/* reveals + counters */
+var io = new IntersectionObserver(function (es) {
+  es.forEach(function (e) {
+    if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+    $$('[data-count]', e.target).forEach(countUp);
+  });
+}, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+$$('.rv,.rv2').forEach(function (el) { io.observe(el); });
+function countUp(el) {
+  if (el.dataset.done) return; el.dataset.done = 1; var to = +el.dataset.count, suf = el.dataset.suf || '';
+  if (RM) { el.textContent = to + suf; return; }
+  var t0 = performance.now(); (function s(n2) { var k = clamp((n2 - t0) / 1500, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))) + suf; if (k < 1) requestAnimationFrame(s); })(t0);
+}
+
+/* smooth scroll-linked motion */
+var nav = $('#nav'), hv = $('#hv'), vid = $('#hvid'), hcopy = $('#hcopy'), bar = $('#bar'), glow = $('#glow'), pimg = $('#pimg'), tl = $('#tl');
+var pcs = $$('.pc'), shots = $$('.shot img'), vh = W.innerHeight, wide = W.innerWidth > 1000;
+var cur = { y: W.scrollY }, gx = 0, gy = 0, tgx = 0, tgy = 0;
+function onResize() { vh = W.innerHeight; wide = W.innerWidth > 1000; }
+W.addEventListener('resize', onResize);
+D.addEventListener('pointermove', function (e) { tgx = e.clientX; tgy = e.clientY; if (FINE) glow.style.opacity = 1; }, { passive: true });
+$$('.pop .chip').forEach(function (c, i) { c.style.setProperty('--k', i); });
+var hls = $$('.hl').map(function (el) {
+  var words = el.textContent.trim().split(/\s+/); el.innerHTML = words.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+  return { el: el, w: $$('.w', el), n: -1 };
+});
+var secs = $$('main section[id]'), linkEls = $$('#links a');
+function frame() {
+  var y = W.scrollY; cur.y = RM ? y : lerp(cur.y, y, .12);
+  var s = cur.y, h = Math.max(D.documentElement.scrollHeight - vh, 1);
+  bar.style.transform = 'scaleX(' + (y / h).toFixed(4) + ')';
+  nav.classList.toggle('solid', y > 30);
+  var hp = clamp(s / vh, 0, 1.2);
+  hv.style.transform = 'translate3d(0,' + (s * .22).toFixed(1) + 'px,0) scale(' + (1 + hp * .06).toFixed(4) + ')';
+  hv.style.opacity = clamp(1 - hp * .9, 0, 1).toFixed(3);
+  hcopy.style.transform = 'translate3d(0,' + (-s * .12).toFixed(1) + 'px,0)'; hcopy.style.opacity = clamp(1 - hp * 1.3, 0, 1).toFixed(3);
+  var want = hp < 1.05 && !D.hidden; if (want && vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } if (!want && !vid.paused) vid.pause();
+  if (pimg) { var b = pimg.parentNode.getBoundingClientRect(); pimg.style.transform = 'translate3d(0,' + (((b.top + b.height / 2) - vh / 2) * -.05).toFixed(1) + 'px,0)'; }
+  shots.forEach(function (im) { var r = im.parentNode.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return; im.style.transform = 'translate3d(0,' + (((r.top + r.height / 2) - vh / 2) * -.035).toFixed(1) + 'px,0)'; });
+  if (wide) {
+    pcs.forEach(function (pc, i) {
+      var inner = pc.firstChild, nx = pcs[i + 1]; if (!nx) { inner.style.transform = ''; inner.style.filter = ''; return; }
+      var top = 88 + i * 16, nt = nx.getBoundingClientRect().top, p = clamp((vh * .9 - nt) / (vh * .9 - top - 40), 0, 1);
+      inner.style.transform = 'scale(' + (1 - p * .055).toFixed(4) + ')'; inner.style.filter = 'brightness(' + (1 - p * .4).toFixed(3) + ')';
+    });
+  }
+  hls.forEach(function (h) {
+    var r = h.el.getBoundingClientRect(), pr = RM ? 1 : clamp((vh * .88 - r.top) / (vh * .42 + r.height * .5), 0, 1), n = Math.round(pr * h.w.length);
+    if (n !== h.n) { h.w.forEach(function (w, i) { w.classList.toggle('l', i < n); }); h.n = n; }
+  });
+  var tb = tl.getBoundingClientRect(); tl.style.setProperty('--tp', clamp((vh * .6 - tb.top) / tb.height, 0, 1).toFixed(3));
+  var act = null; secs.forEach(function (sec) { var r = sec.getBoundingClientRect(); if (r.top < vh * .4 && r.bottom > vh * .4) act = sec.id; });
+  linkEls.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + act); });
+  if (FINE && !RM) { gx = lerp(gx, tgx, .08); gy = lerp(gy, tgy, .08); glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)'; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+vid.muted = true; vid.setAttribute('playsinline', '');
+['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(function (ev) {
+  W.addEventListener(ev, function once() { W.removeEventListener(ev, once); if (W.scrollY < vh && vid.paused) { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); } }, { passive: true });
+});
+
+/* portrait tilt */
+if (FINE && !RM) {
+  var pw = $('.picwrap'), pc = $('.pic');
+  pw.addEventListener('pointermove', function (e) { var b = pw.getBoundingClientRect(); var x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; pc.style.transition = 'clip-path 1.5s var(--ease), transform .3s ease-out'; pc.style.transform = 'perspective(1000px) rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (y * -9).toFixed(2) + 'deg)'; });
+  pw.addEventListener('pointerleave', function () { pc.style.transform = ''; });
+}
+
+/* nav, copy */
+$('#menu').addEventListener('click', function () { var o = nav.classList.toggle('open'); this.setAttribute('aria-expanded', o); this.textContent = o ? '✕' : '☰'; });
+$$('#links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); $('#menu').textContent = '☰'; $('#menu').setAttribute('aria-expanded', 'false'); }); });
+function toast() { var t = $('#toast'); t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
+$('#copy').addEventListener('click', function () {
+  var m = $('#email').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(m).then(toast, toast);
+  else { var ta = D.createElement('textarea'); ta.value = m; D.body.appendChild(ta); ta.select(); try { D.execCommand('copy'); } catch (e) {} D.body.removeChild(ta); toast(); }
+});
+})();
+</script>
+</body>
+</html>
